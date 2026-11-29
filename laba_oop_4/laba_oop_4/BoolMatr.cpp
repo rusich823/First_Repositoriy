@@ -94,3 +94,50 @@ void BoolMatr::set_value_k(uint32_t rov, uint32_t i, uint32_t k, bool val) {
         matr_[rov][j] = val;
     }
 }
+
+BoolMatr BoolMatr::operator&(const BoolMatr& other) const {
+    BoolMatr res(*this);
+    res &= other;
+    return res;
+   /* BoolMatr mat(getrows(), cols_, false);
+    for (uint32_t i = 0; i < getrows(); i++) {
+        mat[i] = (*this)[i] & other[i];
+    }
+    return mat;*/
+}
+BoolMatr& BoolMatr::operator&=(const BoolMatr& other) {
+    if (getrows() != other.getrows() || cols_ != other.cols_) return *this;
+    for (uint32_t i = 0; i < getrows(); i++) {
+        (*this)[i]&= other[i];
+    }
+    return *this;
+}
+BoolMatr BoolMatr::operator|(const BoolMatr& other) const {
+    BoolMatr res(*this);
+    res |= other; return res;
+}
+BoolMatr& BoolMatr::operator|=(const BoolMatr& other) {
+    if (getrows() != other.getrows() || cols_ != other.cols_) return *this;
+    for (uint32_t i = 0; i < getrows(); i++) {
+        (*this)[i] |= other[i];
+    }
+    return *this;
+}
+BoolMatr BoolMatr::operator^(const BoolMatr& other) const {
+    BoolMatr res(*this);
+    res ^= other; return res;
+}
+BoolMatr& BoolMatr::operator^=(const BoolMatr& other) {
+    if (getrows() != other.getrows() || cols_ != other.cols_) return *this;
+    for (uint32_t i = 0; i < getrows(); i++) {
+        (*this)[i] ^= other[i];
+    }
+    return *this;
+}
+    BoolMatr BoolMatr::operator~() const{
+        BoolMatr res(*this);
+        for (uint32_t i = 0; i < getrows(); i++) {
+             res[i] = ~res[i];
+        }
+        return res;
+    }

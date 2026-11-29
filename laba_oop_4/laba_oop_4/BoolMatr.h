@@ -13,6 +13,13 @@ public:
 	~BoolMatr() = default;
 
 	BoolMatr& operator=(const BoolMatr& other) = default;
+	BoolMatr operator&(const BoolMatr& other) const;
+	BoolMatr& operator&=(const BoolMatr& other) ;
+	BoolMatr operator|(const BoolMatr& other) const;
+	BoolMatr& operator|=(const BoolMatr& other);
+	BoolMatr operator^(const BoolMatr& other) const;
+	BoolMatr& operator^=(const BoolMatr& other);
+	BoolMatr operator~() const;
 
 	int getcols() const;
 	int getrows() const;
