@@ -32,6 +32,9 @@ public:
 	void invert_k(uint32_t rov, uint32_t i, uint32_t k);
 	void set_value(uint32_t rov, uint32_t ko, bool val);
 	void set_value_k(uint32_t rov, uint32_t i, uint32_t k, bool val);
+	void input();
+	void output() const;
+
 
 	BoolVec& operator[](const uint32_t index);
 	BoolVec diz() const;
@@ -39,7 +42,7 @@ public:
 	const BoolVec& operator[](const uint32_t index) const;
 
 	uint32_t weight_matr() const;
-	uint32_t weiht_col(uint32_t j) const;
+	uint32_t weiht_row(uint32_t j) const;
 private:
 	DynamicArray<BoolVec> matr_;
 	uint32_t cols_=0;

@@ -9,6 +9,7 @@ BoolMatr::BoolMatr(uint32_t rows, uint32_t cols, bool val) {
     }
 }
 BoolMatr::BoolMatr(const char** matrix, uint32_t cols, uint32_t rows) {
+    if (matrix == nullptr) return;
     cols_ = cols;
     for (uint32_t i = 0; i < rows; i++) {
         BoolVec row(matrix[i]);
@@ -59,7 +60,7 @@ uint32_t BoolMatr::weight_matr() const {
     }
     return count;
 }
-uint32_t BoolMatr::weiht_col(uint32_t j) const {
+uint32_t BoolMatr::weiht_row(uint32_t j) const {
     return matr_[j].weight();
 }
 BoolVec BoolMatr::diz() const {
@@ -70,6 +71,7 @@ BoolVec BoolMatr::diz() const {
     return vec;
 }
 BoolVec BoolMatr::con() const {
+    if (getrows() == 0) return BoolVec();
     BoolVec vec(cols_, true);
     for (uint32_t i = 0; i < this->getrows(); i++) {
         vec &= matr_[i];
@@ -77,6 +79,7 @@ BoolVec BoolMatr::con() const {
     return vec;
 }
 void BoolMatr::invwrt_id(uint32_t rov, uint32_t kol) {
+    if (rov >= getrows() || kol >= cols_) return;
     matr_[rov][kol] = ~matr_[rov][kol];
 }
 void BoolMatr::invert_k(uint32_t rov, uint32_t i, uint32_t k) {
@@ -86,6 +89,7 @@ void BoolMatr::invert_k(uint32_t rov, uint32_t i, uint32_t k) {
     }
 }
 void BoolMatr::set_value(uint32_t rov, uint32_t ko, bool val) {
+    if (rov >= getrows() || ko >= cols_) return;
     matr_[rov][ko] = val;
 }
 void BoolMatr::set_value_k(uint32_t rov, uint32_t i, uint32_t k, bool val) {
@@ -141,3 +145,25 @@ BoolMatr& BoolMatr::operator^=(const BoolMatr& other) {
         }
         return res;
     }
+
+
+   void BoolMatr::input() {
+       uint32_t row = 0;
+       uint32_t col = 0;
+       std::cout <<" vvedi  matr " << ":" << std::endl;
+       std::cin >> row>> col ;
+       BoolMatr matr(row, col, false);
+       for (uint32_t i = 0; i < row; i++) {
+           for (uint32_t j = 0; j < col; j++) {
+               char val;
+               std::cin >> val;
+               if (val != '0' && val != '1') return;
+               matr[i].setValue(j, val=='1');
+           }
+       }
+       std::cout << std::endl;
+       swap(matr);
+   }
+   void BoolMatr::output() const{
+       std::cout << *this << std::endl;
+   }

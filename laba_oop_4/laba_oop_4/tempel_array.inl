@@ -10,7 +10,7 @@
         arrayLength_(0),
         arrayCapacity_(0)
     {
-        std::cout << "DynamicArray::DynamicArray()" << std::endl;
+        //std::cout << "DynamicArray::DynamicArray()" << std::endl;
     }
 
     // Конструктор с параметрами
@@ -20,7 +20,7 @@
         arrayLength_(arrayLength),
         arrayCapacity_(arrayCapacity)
     {
-        std::cout << "DynamicArray::DynamicArray(const T* const, const int, const int)" << std::endl;
+        /*std::cout << "DynamicArray::DynamicArray(const T* const, const int, const int)" << std::endl;*/
 
         for (int index = 0; index < arrayLength_; index++)
             arrayData_[index] = arrayData[index];
@@ -33,7 +33,7 @@
         arrayLength_(other.arrayLength_),
         arrayCapacity_(other.arrayCapacity_)
     {
-        std::cout << "DynamicArray::DynamicArray(const DynamicArray&)" << std::endl;
+     /*   std::cout << "DynamicArray::DynamicArray(const DynamicArray&)" << std::endl;*/
 
         for (int index = 0; index < arrayLength_; index++)
             arrayData_[index] = other.arrayData_[index];
@@ -46,7 +46,7 @@
         arrayLength_(other.arrayLength_),
         arrayCapacity_(other.arrayCapacity_)
     {
-        std::cout << "DynamicArray::DynamicArray(DynamicArray&&)" << std::endl;
+      /*  std::cout << "DynamicArray::DynamicArray(DynamicArray&&)" << std::endl;*/
 
         other.arrayLength_ = 0;
         other.arrayCapacity_ = 0;
@@ -57,7 +57,7 @@
     template <typename T>
     DynamicArray<T>::~DynamicArray()
     {
-        std::cout << "DynamicArray::~DynamicArray()" << std::endl;
+      /*  std::cout << "DynamicArray::~DynamicArray()" << std::endl;*/
         delete[] arrayData_;
     }
 
@@ -65,7 +65,7 @@
     template <typename T>
     DynamicArray<T>& DynamicArray<T>::operator=(const DynamicArray& other)
     {
-        std::cout << "DynamicArray::operator=(const DynamicArray&)" << std::endl;
+        /*std::cout << "DynamicArray::operator=(const DynamicArray&)" << std::endl;*/
 
         if (this != &other)
         {
@@ -86,7 +86,7 @@
     template <typename T>
     DynamicArray<T>& DynamicArray<T>::operator=(DynamicArray&& other) noexcept
     {
-        std::cout << "DynamicArray::operator=(DynamicArray&&)" << std::endl;
+      /*  std::cout << "DynamicArray::operator=(DynamicArray&&)" << std::endl;*/
 
         if (this != &other)
         {
