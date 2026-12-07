@@ -1,2 +1,6 @@
 #pragma once
-DynamicArray <int> Top_sort(BoolMatr matr, const uint32_t n)
+#include "BoolMatr.h"
+#include <stdint.h>
+#include <vector>
+
+std::vector<int> Top_sort(BoolMatr matr, const uint32_t n);
