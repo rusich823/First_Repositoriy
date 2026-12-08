@@ -20,13 +20,13 @@ void test_speed(const std::string& filename, int const size, int const l, int co
 
 	for (int run = 0; run < 3; run++) {
 		std::vector<int> arr_shell = original_arr;
-		for (uint32_t i = 0; i < 9; i++) {
+		for (uint32_t i = 0; i < arr_shell.size(); i++) {
 			arr_shell[i] ^= (1U << 31);
 		}
 		auto start = std::chrono::high_resolution_clock::now();
 		Bit_sort(&arr_shell[0],l,r,31);
 		auto end = std::chrono::high_resolution_clock::now();
-		for (uint32_t i = 0; i < 9; i++) {
+		for (uint32_t i = 0; i < arr_shell.size(); i++) {
 			arr_shell[i] ^= (1U << 31);
 		}
 		time_shell += std::chrono::duration<double, std::milli>(end - start).count();
