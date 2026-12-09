@@ -1,0 +1,85 @@
+#pragma once
+
+#include <stdint.h>
+
+template<typename ItemType>
+class LinkedList
+{
+public:
+
+    class ListNode;
+
+    template<typename IteratorType>
+    class TemplateIterator;
+
+    using iterator = TemplateIterator<ItemType>;
+    using const_iterator = TemplateIterator<const ItemType>;
+
+    LinkedList() = default;
+    ~LinkedList();
+    uint32_t getListSize() const;
+
+    void addToHead(const ItemType& data);
+
+    void output() const;
+
+    iterator begin();
+    iterator end();
+    const_iterator cbegin() const;
+    const_iterator cend() const;
+
+    iterator find(const ItemType& element) /*const*/;
+
+private:
+
+    ListNode* head_ = nullptr, * tail_ = nullptr;
+    uint32_t size_ = 0;
+};
+
+template<typename ItemType>
+class LinkedList<ItemType>::ListNode
+{
+public:
+
+    ListNode() = default;
+    ListNode(const ItemType& data, ListNode* const next = nullptr, ListNode* const prev = nullptr);
+    ~ListNode() = default;
+
+    ItemType& getData();
+    const ItemType& getData() const;
+    void setData(const ItemType& data);
+
+    ListNode* getLinkToNext() const;
+    void setLinkToNext(ListNode* const next);
+
+    ListNode* getLinkToPrev() const;
+    void setLinkToPrev(ListNode* const prev);
+
+private:
+
+    ItemType data_ = ItemType();
+    ListNode* next_ = nullptr, * prev_ = nullptr;
+};
+
+template<typename ItemType>
+template<typename IteratorType>
+class LinkedList<ItemType>::TemplateIterator
+{
+public:
+
+    TemplateIterator() = default;
+    TemplateIterator(ListNode* currentNode);
+    TemplateIterator(const TemplateIterator& other) = default;
+
+    bool operator!=(TemplateIterator other);
+    bool operator==(TemplateIterator other);
+    TemplateIterator& operator++();
+    TemplateIterator operator++(int);
+    IteratorType& operator*();
+
+private:
+
+    ListNode* currentNode_ = nullptr;
+};
+
+#include "List.inl"
