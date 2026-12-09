@@ -1,4 +1,25 @@
 #pragma once
+
+
+template<typename ItemType>
+LinkedList<ItemType>::LinkedList(const ItemType* array, uint32_t size) {
+    for (uint32_t i = 0; i < size; i++) {
+        addToTail(array[i]);
+    }
+}
+
+
+
+
+
+template<typename ItemType>
+LinkedList<ItemType>::LinkedList(const  LinkedList& other) {
+      ListNode* current = other.head_;
+    while (current != nullptr) {
+       addToTail(current->getData());
+       current = current->getLinkToNext();
+    }
+}
 template<typename ItemType>
 uint32_t LinkedList<ItemType>::getListSize() const
 {
@@ -28,8 +49,52 @@ void LinkedList<ItemType>::addToHead(const ItemType& data)
 }
 
 template<typename ItemType>
-LinkedList<ItemType>::~LinkedList() {
+void LinkedList<ItemType>:: swap(LinkedList& other) {
+    uint32_t cop = size_;
+    size_ = other.size_;
+    other.size_ = cop;
+    ListNode* cop_h = head_;
+    head_ = other.head_;
+    other.head_ = cop_h;
+    ListNode* cop_t = tail_;
+    tail_ = other.tail_;
+    other.tail_ = cop_t;
+}
 
+template<typename ItemType>
+void LinkedList<ItemType>::addToTail(const ItemType& data) {
+    ListNode* newNode = new ListNode(data);
+    newNode->setLinkToPrew(tail_);
+
+    if (tail_) {
+        tail_->getLinkToNext(newNode);
+    }
+    tail_ = newNode;
+    if (!head_) {
+        head_ = newNode;
+    }
+    size_++;
+}
+// operators
+
+template<typename ItemType>
+LinkedList<ItemType>& LinkedList<ItemType>::operator=(const  LinkedList& other) {
+    if (this == &other) return *this;
+    LinkedList copy(other);
+    swap(copy);
+    return *this;
+}
+
+
+template<typename ItemType>
+LinkedList<ItemType>::~LinkedList() {
+    while (head_ != nullptr) {
+        ListNode* next = head_->getLinkToNext();
+        delete head_;
+        head_ = next;
+    }
+    tail_ = nullptr;
+    size_ = 0;
 }
 
 template<typename ItemType>

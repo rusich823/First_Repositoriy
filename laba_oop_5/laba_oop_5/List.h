@@ -16,12 +16,19 @@ public:
     using const_iterator = TemplateIterator<const ItemType>;
 
     LinkedList() = default;
+    LinkedList(const ItemType* array, uint32_t size);
+    LinkedList(const  LinkedList& other);
     ~LinkedList();
+
+
+    LinkedList<ItemType>& operator=(const  LinkedList& other);
+
     uint32_t getListSize() const;
 
     void addToHead(const ItemType& data);
-
+    void addToTail(const ItemType& data);
     void output() const;
+    void swap(LinkedList& other);
 
     iterator begin();
     iterator end();
@@ -54,6 +61,7 @@ public:
 
     ListNode* getLinkToPrev() const;
     void setLinkToPrev(ListNode* const prev);
+
 
 private:
 
