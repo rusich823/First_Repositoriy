@@ -1,5 +1,5 @@
 #pragma once
-
+#include <iostream> 
 #include <stdint.h>
 
 template<typename ItemType>
@@ -27,15 +27,19 @@ public:
 
     void addToHead(const ItemType& data);
     void addToTail(const ItemType& data);
+    void remove_head();
     void output() const;
     void swap(LinkedList& other);
+    void add_pos(const ItemType& data, uint32_t pos);
+
+    ListNode* find(const ItemType& data) const;
 
     iterator begin();
     iterator end();
     const_iterator cbegin() const;
     const_iterator cend() const;
 
-    iterator find(const ItemType& element) /*const*/;
+    iterator find(const ItemType& element) /*comst*/;
 
 private:
 
