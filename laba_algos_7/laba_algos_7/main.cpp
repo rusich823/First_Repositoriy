@@ -34,12 +34,22 @@
             000100000100
             000000000000
             000000000000
-            001000000000*/
+            001000000000
+            
+            4 4
+        0000
+        1000
+        0000
+        0110
+
+            
+            
+            
+            */
         BoolMatr m;
         m.input();
-
         std::vector<int> res = Top_sort(m, m.getrows());
-        for (int i = 0; i < m.getrows(); i++) {
+        for (int i = 0; i < res.size(); i++) {
             std::cout << res[i] << "  ";
         }
     }
