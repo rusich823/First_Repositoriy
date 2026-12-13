@@ -71,12 +71,56 @@ void LinkedList<ItemType>::addToTail(const ItemType& data) {
 	}
 	size_++;
 }
+template<typename ItemType>
+void LinkedList<ItemType>::remove_head() {
+	if (head_ == nullptr) return;
+	ListNode* current = head_;
+	head_ = head_->getLinkToNext();
+	if (head_ == nullptr) {
+		tail_ = nullptr;
+	}
+	else head_->setLinkToPrev(nullptr);
+	delete current;
+	size_--;
+}
+template<typename ItemType>
+void LinkedList<ItemType>::remove_tail() {
+	if (tail_ == nullptr) return;
+	ListNode* copy = tail_;
+	tail_ = tail_->getLinkToPrev();
+	if (tail_ == nullptr) {
+		head_ = nullptr;
+	}
+	else tail_->setLinkToNext(nullptr);
+	delete copy;
+	size_--;
+}
 
+template<typename ItemType>
+void LinkedList<ItemType> ::remove_pos(uint32_t ind) {
+	if (ind >= size_) return;
+	if (ind == 0) {
+		remove_head(); return;
+	}
+	if (ind == size_ - 1) {
+		remove_tail();
+		return;
+	}
+	ListNode* current = head_;
+	for (uint32_t i = 0; i < ind; current = current->getLinkToNext(), i++);
+	ListNode* prev = current->getLinkToPrev();
+	ListNode* next = current->getLinkToNext();
+	prev->setLinkToNext(next);
+	next->setLinkToPrev(prev);
+	delete current;
+	size_--;
+
+}
 template<typename ItemType>
 void LinkedList<ItemType>::add_pos(const ItemType& data, uint32_t pos) {
 	if (pos > size_) return;
-	if (pos == 0) {		addToHead(data); return;}
-	if (pos == size_) {addToTail(data); return;}
+	if (pos == 0) { addToHead(data); return; }
+	if (pos == size_) { addToTail(data); return; }
 	ListNode* current = head_;
 	for (uint32_t i = 0; i < pos; current = current->getLinkToNext(), i++);
 	ListNode* prevNode = current->getLinkToPrev();
@@ -87,7 +131,99 @@ void LinkedList<ItemType>::add_pos(const ItemType& data, uint32_t pos) {
 	current->setLinkToPrev(newNode);
 	size_++;
 }
+
+
+template<typename ItemType>
+void LinkedList<ItemType>::addAfterKey(const ItemType& data, const ItemType& key) {
+	ListNode* current = find(key);
+	if (current == nullptr) return;
+	if (current == tail_) { addToTail(data); return; }
+	ListNode* newNode = new ListNode(data);
+	ListNode* prevNext = current->getLinkToNext();
+	current->setLinkToNext(newNode);
+	newNode->setLinkToPrev(current);
+	newNode->setLinkToNext(prevNext);
+	prevNext->setLinkToPrev(newNode);
+	size_++;
+
+}
+
+
+template<typename ItemType>
+void LinkedList<ItemType>::remove_key(const ItemType& data) {
+	ListNode* current = find(data);
+	if (current == nullptr) return;
+	if (current == head_) { remove_head(); return; }
+	if (current == tail_) { remove_tail(); return; }
+	ListNode* prevNext = current->getLinkToNext();
+	ListNode* prev = current->getLinkToPrev();
+	prevNext->setLinkToPrev(prev);
+	prev->setLinkToNext(prevNext);
+	delete current;
+	size_--;
+}
+
+
+
+template<typename ItemType>
+bool LinkedList<ItemType>::is_Empty() const {
+	if (size_ == 0 || head_ == nullptr) return true;
+	return false;
+}
+
+
+template<typename ItemType>
+void  LinkedList<ItemType>::clear() {
+	if (this->is_Empty() == true) return;
+	while (!(this->is_Empty())) {
+		remove_head();
+	}
+}
 // operators
+template<typename ItemType>
+bool LinkedList<ItemType>::operator==(const LinkedList& other) const {
+	if (size_ != other.size_) return false;
+	ListNode* current = head_;
+	ListNode* current1 = other.head_;
+	for (uint32_t i = 0; i < size_; current = current->getLinkToNext(), i++, current1 = current1->getLinkToNext()) {
+		if (current->getData() != current1->getData()) return false;
+	}
+	return true;
+}
+
+template<typename ItemType>
+bool LinkedList<ItemType>::operator!=(const LinkedList& other) const {
+	return !(*this == other);
+}
+template<typename ItemType>
+LinkedList < ItemType> LinkedList<ItemType>::operator+(const LinkedList& other) const {
+	LinkedList result(*this);
+	result += other;
+	return result;
+}
+
+template<typename ItemType>
+LinkedList < ItemType>& LinkedList<ItemType>::operator+=(const LinkedList& other) {
+	ListNode* current1 = other.head_;
+	uint32_t count = other.size_;
+	for (uint32_t i = 0; i < count; current1 = current1->getLinkToNext(), i++) {
+		addToTail(current1->getData());
+	}
+	return *this;
+}
+template<typename ItemType>
+ItemType& LinkedList<ItemType>::operator[](uint32_t index) {
+	ListNode* current = head_;
+	for (uint32_t i = 0; i < index; current = current->getLinkToNext(), i++);
+	return current->getData();
+}
+
+template<typename ItemType>
+const ItemType& LinkedList<ItemType>::operator[](uint32_t index) const {
+	ListNode* current = head_;
+	for (uint32_t i = 0; i < index; current = current->getLinkToNext(), i++);
+	return current->getData();
+}
 
 template<typename ItemType>
 LinkedList<ItemType>& LinkedList<ItemType>::operator=(const  LinkedList& other) {
@@ -97,7 +233,30 @@ LinkedList<ItemType>& LinkedList<ItemType>::operator=(const  LinkedList& other) 
 	return *this;
 }
 
-//
+
+
+template <typename T>
+std::ostream& operator<<(std::ostream& out, const LinkedList<T>& s) {
+	typename LinkedList<T>::ListNode* current = s.head_;
+	for (uint32_t i = 0; i < s.getListSize(); current = current->getLinkToNext(), i++) {
+		out << current->getData() << " ";
+	}
+	return out;
+}
+template <typename T>
+std::istream& operator>>(std::istream& inp, LinkedList<T>& s) {
+	s.clear();
+	uint32_t count = 0;
+	inp >> count;
+	for (uint32_t i = 0; i < count; i++) {
+		T value = T();
+		inp >> value;
+		s.addToTail(value);
+	}
+	return inp;
+}
+
+//	
 template<typename ItemType>
 LinkedList<ItemType>::~LinkedList() {
 	while (head_ != nullptr) {
@@ -118,6 +277,32 @@ typename LinkedList<ItemType>::ListNode* LinkedList<ItemType>::find(const ItemTy
 	return nullptr;
 }
 
+
+template<typename ItemType>
+typename LinkedList<ItemType>::ListNode* LinkedList<ItemType>::find_max() const {
+	if (is_Empty() == true) return nullptr;
+	ListNode* flsg = head_;
+	ListNode* current  = head_->getLinkToNext();
+	for (uint32_t i = 1; i < size_; current = current->getLinkToNext(), i++) {
+		if (flsg->getData() < current->getData()) {
+			flsg = current;
+		}
+	}
+	return flsg;
+}
+
+template<typename ItemType>
+typename LinkedList<ItemType>::ListNode* LinkedList<ItemType>::find_min() const {
+	if (is_Empty() == true) return nullptr;
+	ListNode* flsg = head_;
+	ListNode* current =  head_->getLinkToNext();
+	for ( uint32_t i = 1; i < size_; current = current->getLinkToNext(), i++) {
+		if (flsg->getData() > current->getData()) {
+			flsg = current;
+		}
+	}
+	return flsg;
+}
 
 template<typename ItemType>
 void LinkedList<ItemType>::output() const

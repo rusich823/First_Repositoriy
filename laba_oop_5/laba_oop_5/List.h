@@ -22,17 +22,40 @@ public:
 
 
     LinkedList<ItemType>& operator=(const  LinkedList& other);
+    ItemType& operator[](uint32_t index);
+    const ItemType& operator[](uint32_t index) const;
+    bool operator==(const LinkedList& other) const;
+    bool operator!=(const LinkedList& other) const;
+    LinkedList& operator+=(const LinkedList& other);
+    LinkedList operator+(const LinkedList& other) const;
 
     uint32_t getListSize() const;
 
     void addToHead(const ItemType& data);
     void addToTail(const ItemType& data);
     void remove_head();
+    void remove_tail();
+    void remove_pos(uint32_t ind);
     void output() const;
     void swap(LinkedList& other);
     void add_pos(const ItemType& data, uint32_t pos);
+    void addAfterKey(const ItemType& data, const ItemType& key);
+    void remove_key(const ItemType& data);
+    void clear();
+    void sort();
+
 
     ListNode* find(const ItemType& data) const;
+    ListNode* find_max() const;
+    ListNode* find_min() const;
+
+    template <typename T>
+    friend std::ostream& operator<<(std::ostream& out, const LinkedList<T>& s);
+    template <typename T>
+    friend std::istream& operator>>(std::istream& inp, LinkedList<T>& s);
+
+
+    bool is_Empty() const;
 
     iterator begin();
     iterator end();
