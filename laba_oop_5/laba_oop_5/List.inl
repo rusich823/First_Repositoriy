@@ -164,7 +164,6 @@ void LinkedList<ItemType>::remove_key(const ItemType& data) {
 }
 
 
-
 template<typename ItemType>
 bool LinkedList<ItemType>::is_Empty() const {
 	if (size_ == 0 || head_ == nullptr) return true;
@@ -179,6 +178,26 @@ void  LinkedList<ItemType>::clear() {
 		remove_head();
 	}
 }
+
+
+template<typename ItemType>
+void  LinkedList<ItemType>::sort() {
+	if (is_Empty()) return;
+	if (size_ < 2) return;
+	for (ListNode* i = head_; i != nullptr; i = i->getLinkToNext()) {
+		for (ListNode* j = i->getLinkToNext(); j != nullptr; j = j->getLinkToNext()) {
+			if (j->getData() < i->getData()) {
+				ItemType cop = i->getData();
+				i->setData(j->getData());
+				j->setData(cop);
+			}
+		}
+	}
+}
+
+
+
+
 // operators
 template<typename ItemType>
 bool LinkedList<ItemType>::operator==(const LinkedList& other) const {
@@ -243,6 +262,7 @@ std::ostream& operator<<(std::ostream& out, const LinkedList<T>& s) {
 	}
 	return out;
 }
+
 template <typename T>
 std::istream& operator>>(std::istream& inp, LinkedList<T>& s) {
 	s.clear();
@@ -282,7 +302,7 @@ template<typename ItemType>
 typename LinkedList<ItemType>::ListNode* LinkedList<ItemType>::find_max() const {
 	if (is_Empty() == true) return nullptr;
 	ListNode* flsg = head_;
-	ListNode* current  = head_->getLinkToNext();
+	ListNode* current = head_->getLinkToNext();
 	for (uint32_t i = 1; i < size_; current = current->getLinkToNext(), i++) {
 		if (flsg->getData() < current->getData()) {
 			flsg = current;
@@ -295,8 +315,8 @@ template<typename ItemType>
 typename LinkedList<ItemType>::ListNode* LinkedList<ItemType>::find_min() const {
 	if (is_Empty() == true) return nullptr;
 	ListNode* flsg = head_;
-	ListNode* current =  head_->getLinkToNext();
-	for ( uint32_t i = 1; i < size_; current = current->getLinkToNext(), i++) {
+	ListNode* current = head_->getLinkToNext();
+	for (uint32_t i = 1; i < size_; current = current->getLinkToNext(), i++) {
 		if (flsg->getData() > current->getData()) {
 			flsg = current;
 		}
@@ -341,7 +361,7 @@ typename LinkedList<ItemType>::const_iterator LinkedList<ItemType>::cend() const
 }
 
 template<typename ItemType>
-typename LinkedList<ItemType>::iterator LinkedList<ItemType>::find(const ItemType& element) /*const*/
+typename LinkedList<ItemType>::iterator LinkedList<ItemType>::find_it(const ItemType& element) /*const*/
 {
 	for (LinkedList<ItemType>::iterator it = begin(); it != end(); it++)
 	{
@@ -364,6 +384,47 @@ ItemType& LinkedList<ItemType>::ListNode::getDataRef()
 {
 	return data_;
 }*/
+
+template<typename ItemType>
+typename LinkedList<ItemType>::iterator LinkedList<ItemType>::del(iterator pos) {
+	if (pos == end()) return end();
+	if (pos.currentNode_ == head_) { remove_head(); return iterator(head_); }
+	if (pos.currentNode_ == tail_) { remove_tail();; return end(); }
+
+	ListNode* current = pos.currentNode_;
+	ListNode* prevNode = current->getLinkToPrev();
+	ListNode* next = current->getLinkToNext();
+	next->setLinkToPrev(prevNode);
+	prevNode->setLinkToNext(next);
+	delete current;
+	size_--;
+	return iterator(next);
+}
+
+template<typename ItemType>
+typename LinkedList<ItemType>::iterator LinkedList<ItemType>::del_k(iterator first, iterator last) {
+	while (first != last) {
+		first = del(first);
+	}
+	return last;
+}
+
+
+
+template<typename ItemType>
+typename LinkedList<ItemType>::iterator LinkedList<ItemType>::insert(iterator pos, const ItemType& data){
+	if (pos == begin()) { addToHead(data); return iterator(head_); }
+	if (pos == end()) { addToTail(data); return iterator(tail_); }
+	ListNode* newNode = new ListNode(data);
+	ListNode* current = pos.currentNode_;
+	ListNode* prevNode = current->getLinkToPrev();
+	newNode->setLinkToPrev(prevNode);
+	prevNode->setLinkToNext(newNode);
+	current->setLinkToPrev(newNode);
+	newNode->setLinkToNext(current);
+	size_++;
+	return iterator(newNode);
+}
 
 template<typename ItemType>
 ItemType& LinkedList<ItemType>::ListNode::getData()
@@ -445,6 +506,13 @@ LinkedList<ItemType>::TemplateIterator<IteratorType> LinkedList<ItemType>::Templ
 template<typename ItemType>
 template<typename IteratorType>
 IteratorType& LinkedList<ItemType>::TemplateIterator<IteratorType>::operator*()
+{
+	return currentNode_->getData();
+}
+
+template<typename ItemType>
+template<typename IteratorType>
+IteratorType& LinkedList<ItemType>::TemplateIterator<IteratorType>::operator*() const
 {
 	return currentNode_->getData();
 }

@@ -62,7 +62,10 @@ public:
     const_iterator cbegin() const;
     const_iterator cend() const;
 
-    iterator find(const ItemType& element) /*comst*/;
+    iterator del_k(iterator first, iterator last);
+    iterator del(iterator pos);
+    iterator insert(iterator pos, const ItemType& data);
+    iterator find_it(const ItemType& element) /*comst*/;
 
 private:
 
@@ -111,6 +114,7 @@ public:
     TemplateIterator& operator++();
     TemplateIterator operator++(int);
     IteratorType& operator*();
+    IteratorType& operator*() const;
 
 private:
 
