@@ -37,6 +37,7 @@ public:
     void remove_tail();
     void remove_pos(uint32_t ind);
     void output() const;
+    void input();
     void swap(LinkedList& other);
     void add_pos(const ItemType& data, uint32_t pos);
     void addAfterKey(const ItemType& data, const ItemType& key);
@@ -59,6 +60,8 @@ public:
 
     iterator begin();
     iterator end();
+    const_iterator begin() const;
+    const_iterator end() const;
     const_iterator cbegin() const;
     const_iterator cend() const;
 
@@ -104,13 +107,14 @@ template<typename IteratorType>
 class LinkedList<ItemType>::TemplateIterator
 {
 public:
+    friend class LinkedList<ItemType>;
 
     TemplateIterator() = default;
     TemplateIterator(ListNode* currentNode);
     TemplateIterator(const TemplateIterator& other) = default;
 
-    bool operator!=(TemplateIterator other);
-    bool operator==(TemplateIterator other);
+    bool operator!=(TemplateIterator other) const;
+    bool operator==(TemplateIterator other) const;
     TemplateIterator& operator++();
     TemplateIterator operator++(int);
     IteratorType& operator*();

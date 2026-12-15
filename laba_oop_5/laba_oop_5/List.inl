@@ -334,7 +334,23 @@ void LinkedList<ItemType>::output() const
 		std::cout << currentNode->getData() << " ";
 		currentNode = currentNode->getLinkToNext();
 	}
+	std::cout << std::endl;
 }
+
+template<typename ItemType>
+void LinkedList<ItemType>::input() {
+	std::cin >> size_;
+	LinkedList<ItemType> copy;
+	for (uint32_t i = 0; i < size_; i++) {
+		ItemType zn;
+		std::cin >> zn;
+		copy.addToTail(zn);
+	}
+	std::cout << std::endl;
+	swap(copy);
+}
+
+
 
 template<typename ItemType>
 typename LinkedList<ItemType>::iterator LinkedList<ItemType>::begin()
@@ -353,6 +369,23 @@ typename LinkedList<ItemType>::const_iterator LinkedList<ItemType>::cbegin() con
 {
 	return LinkedList<ItemType>::const_iterator(head_);
 }
+
+
+	template<typename ItemType>
+	typename LinkedList<ItemType>::const_iterator LinkedList<ItemType>::begin() const
+	{
+		return cbegin();
+	}
+
+	template<typename ItemType>
+	typename LinkedList<ItemType>::const_iterator LinkedList<ItemType>::end() const
+	{
+		return cend();
+	}
+
+
+
+
 
 template<typename ItemType>
 typename LinkedList<ItemType>::const_iterator LinkedList<ItemType>::cend() const
@@ -389,7 +422,7 @@ template<typename ItemType>
 typename LinkedList<ItemType>::iterator LinkedList<ItemType>::del(iterator pos) {
 	if (pos == end()) return end();
 	if (pos.currentNode_ == head_) { remove_head(); return iterator(head_); }
-	if (pos.currentNode_ == tail_) { remove_tail();; return end(); }
+	if (pos.currentNode_ == tail_) { remove_tail(); return end(); }
 
 	ListNode* current = pos.currentNode_;
 	ListNode* prevNode = current->getLinkToPrev();
@@ -474,14 +507,14 @@ LinkedList<ItemType>::TemplateIterator<IteratorType>::TemplateIterator(LinkedLis
 
 template<typename ItemType>
 template<typename IteratorType>
-bool LinkedList<ItemType>::TemplateIterator<IteratorType>::operator!=(TemplateIterator<IteratorType> other)
+bool LinkedList<ItemType>::TemplateIterator<IteratorType>::operator!=(TemplateIterator<IteratorType> other) const
 {
 	return currentNode_ != other.currentNode_;
 }
 
 template<typename ItemType>
 template<typename IteratorType>
-bool LinkedList<ItemType>::TemplateIterator<IteratorType>::operator==(TemplateIterator<IteratorType> other)
+bool LinkedList<ItemType>::TemplateIterator<IteratorType>::operator==(TemplateIterator<IteratorType> other) const
 {
 	return currentNode_ == other.currentNode_;
 }
