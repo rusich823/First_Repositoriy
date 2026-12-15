@@ -405,6 +405,19 @@ typename LinkedList<ItemType>::iterator LinkedList<ItemType>::find_it(const Item
 	return end();
 }
 
+
+	template<typename ItemType>
+	typename LinkedList<ItemType>::const_iterator LinkedList<ItemType>::find_it(const ItemType& element) const {
+		for (LinkedList<ItemType>::const_iterator it = begin(); it != end(); it++)
+		{
+			if (*it == element)
+				return it;
+		}
+
+		return end();
+}
+
+
 template<typename ItemType>
 LinkedList<ItemType>::ListNode::ListNode(const ItemType& data, ListNode* const next, ListNode* const prev) :
 	data_(data), next_(next), prev_(prev)

@@ -69,7 +69,7 @@ public:
     iterator del(iterator pos);
     iterator insert(iterator pos, const ItemType& data);
     iterator find_it(const ItemType& element) /*comst*/;
-
+    const_iterator find_it(const ItemType& element) const;
 private:
 
     ListNode* head_ = nullptr, * tail_ = nullptr;
