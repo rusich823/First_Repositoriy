@@ -3,6 +3,9 @@
 #include <cstring>
 
 
+
+
+
 BoolVec::BoolVec(const uint32_t numBits, const bool initialValue) {
 	numBits_ = numBits;
 	numBytes_ = numBits_ / 8;
@@ -45,6 +48,15 @@ BoolVec::BoolVec(const char* bitstring) {
 }
 BoolVec::~BoolVec() {
 	delete[] vectorData_;
+}
+
+
+void BoolVec::output() const {
+	std::cout << *this;
+}
+
+void BoolVec::input() {
+	std::cin >> *this;
 }
 
 uint32_t BoolVec::size() const {

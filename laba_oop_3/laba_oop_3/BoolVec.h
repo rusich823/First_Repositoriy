@@ -11,7 +11,12 @@ public:
 	BoolVec(const uint32_t numBits, const bool initialValue = false);
 	BoolVec(const BoolVec& other);
 	BoolVec(const char* bitstring);
-	~BoolVec();
+
+
+	virtual ~BoolVec();
+    virtual void output() const;
+	virtual void input();
+
 
 	uint32_t size() const;
 	uint32_t weight() const;
@@ -48,7 +53,7 @@ public:
 	void revers();
 	void revers_id(const uint32_t index1, const uint32_t index2);
 	void comparison(const BoolVec& other) const;
-
+	
 
 private:
 	uint8_t* vectorData_ = nullptr;
