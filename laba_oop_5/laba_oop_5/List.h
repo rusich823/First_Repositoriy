@@ -44,7 +44,11 @@ public:
     void remove_key(const ItemType& data);
     void clear();
     void sort();
+    void revers();
+    void remove_between();
 
+    LinkedList<ItemType> getSublist(uint32_t pos1, uint32_t pos2) const;
+    LinkedList<ItemType> getSublist_zn(const ItemType pos1,const  ItemType pos2) const;
 
     ListNode* find(const ItemType& data) const;
     ListNode* find_max() const;
@@ -68,7 +72,7 @@ public:
     iterator del_k(iterator first, iterator last);
     iterator del(iterator pos);
     iterator insert(iterator pos, const ItemType& data);
-    iterator find_it(const ItemType& element) /*comst*/;
+    iterator find_it(const ItemType& element) /*comst*/;    
     const_iterator find_it(const ItemType& element) const;
 private:
 

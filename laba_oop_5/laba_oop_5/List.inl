@@ -22,6 +22,61 @@ uint32_t LinkedList<ItemType>::getListSize() const
 	return size_;
 }
 
+
+
+template<typename ItemType>
+void LinkedList<ItemType>::revers() {
+	for (uint32_t i = 0, j = size_ - 1; i < size_ / 2; i++, j--) {
+		ItemType copy = (*this)[i];
+		(*this)[i] = (*this)[j];
+		(*this)[j] = copy;
+	}
+}
+
+
+template<typename ItemType>
+LinkedList<ItemType> LinkedList<ItemType>::getSublist(uint32_t pos1, uint32_t pos2) const {
+	LinkedList<ItemType> res;
+	if (pos1 >= size_ || pos2 >= size_ || pos1 > pos2) return res;
+	for (uint32_t i = pos1 + 1; i < pos2; i++) {
+		res.addToTail((*this)[i]);
+	}
+	return res;
+}
+
+template<typename ItemType>
+LinkedList<ItemType> LinkedList<ItemType>::getSublist_zn(const ItemType pos1, const ItemType pos2) const {
+	LinkedList<ItemType> res;
+	ListNode* first = find(pos1);
+	if (first == nullptr) return res;
+	ListNode* current = first->getLinkToNext();
+	for (; current != nullptr && current->getData() != pos2; current = current->getLinkToNext())
+	{
+		res.addToTail(current->getData());
+	}
+	if (current == nullptr) res.clear();
+	return res;
+}
+template<typename ItemType>
+void LinkedList<ItemType>::remove_between() {
+	if (size_ < 3) return;
+	iterator min_it = find_min();
+	iterator max_it = find_max();
+	bool flsg = false;
+	for (iterator current = min_it; current != end(); current++) {
+		if (current == max_it) {
+			flsg = true;
+			break;
+		}
+	}
+	if (flsg) {
+		del_k(++min_it, max_it);
+	}
+	else {
+		del_k(++max_it, min_it);
+	}
+}
+
 template<typename ItemType>
 void LinkedList<ItemType>::addToHead(const ItemType& data)
 {
@@ -371,17 +426,17 @@ typename LinkedList<ItemType>::const_iterator LinkedList<ItemType>::cbegin() con
 }
 
 
-	template<typename ItemType>
-	typename LinkedList<ItemType>::const_iterator LinkedList<ItemType>::begin() const
-	{
-		return cbegin();
-	}
+template<typename ItemType>
+typename LinkedList<ItemType>::const_iterator LinkedList<ItemType>::begin() const
+{
+	return cbegin();
+}
 
-	template<typename ItemType>
-	typename LinkedList<ItemType>::const_iterator LinkedList<ItemType>::end() const
-	{
-		return cend();
-	}
+template<typename ItemType>
+typename LinkedList<ItemType>::const_iterator LinkedList<ItemType>::end() const
+{
+	return cend();
+}
 
 
 
@@ -406,15 +461,15 @@ typename LinkedList<ItemType>::iterator LinkedList<ItemType>::find_it(const Item
 }
 
 
-	template<typename ItemType>
-	typename LinkedList<ItemType>::const_iterator LinkedList<ItemType>::find_it(const ItemType& element) const {
-		for (LinkedList<ItemType>::const_iterator it = begin(); it != end(); it++)
-		{
-			if (*it == element)
-				return it;
-		}
+template<typename ItemType>
+typename LinkedList<ItemType>::const_iterator LinkedList<ItemType>::find_it(const ItemType& element) const {
+	for (LinkedList<ItemType>::const_iterator it = begin(); it != end(); it++)
+	{
+		if (*it == element)
+			return it;
+	}
 
-		return end();
+	return end();
 }
 
 
@@ -458,7 +513,7 @@ typename LinkedList<ItemType>::iterator LinkedList<ItemType>::del_k(iterator fir
 
 
 template<typename ItemType>
-typename LinkedList<ItemType>::iterator LinkedList<ItemType>::insert(iterator pos, const ItemType& data){
+typename LinkedList<ItemType>::iterator LinkedList<ItemType>::insert(iterator pos, const ItemType& data) {
 	if (pos == begin()) { addToHead(data); return iterator(head_); }
 	if (pos == end()) { addToTail(data); return iterator(tail_); }
 	ListNode* newNode = new ListNode(data);
