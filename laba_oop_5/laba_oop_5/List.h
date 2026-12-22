@@ -49,6 +49,7 @@ public:
 
     LinkedList<ItemType> getSublist(uint32_t pos1, uint32_t pos2) const;
     LinkedList<ItemType> getSublist_zn(const ItemType pos1,const  ItemType pos2) const;
+    LinkedList<ItemType> longest_monotonic() const;
 
     ListNode* find(const ItemType& data) const;
     ListNode* find_max() const;
@@ -61,6 +62,7 @@ public:
 
 
     bool is_Empty() const;
+    bool is_sort() const;
 
     iterator begin();
     iterator end();

@@ -78,6 +78,81 @@ void LinkedList<ItemType>::remove_between() {
 }
 
 template<typename ItemType>
+bool LinkedList<ItemType>::is_sort() const {
+	bool flsg_up = true;
+	for (ListNode* current = head_; current->getLinkToNext() != nullptr; current = current->getLinkToNext()) {
+		if (current->getData() > current->getLinkToNext()->getData()) {
+			flsg_up = false;
+			break;
+		}
+	}
+	if (flsg_up) return true;
+
+	bool flsg_down = true;
+	for (ListNode* current = head_; current->getLinkToNext() != nullptr; current = current->getLinkToNext()) {
+		if (current->getData() < current->getLinkToNext()->getData()) {
+			flsg_down = false;
+			break;
+		}
+	}
+	return flsg_down;
+}
+
+template<typename ItemType>
+LinkedList<ItemType> LinkedList<ItemType>::longest_monotonic() const {
+	LinkedList<ItemType> res;
+	if (is_Empty()) return res;
+	if (size_ == 1) {
+		res.addToTail(head_->getData());
+		return res;
+	}
+
+	ListNode* best_start = head_;
+	uint32_t max_len = 1;
+
+	ListNode* cur_start = head_;
+	uint32_t cur_len = 1;
+	for (ListNode* current = head_; current->getLinkToNext() != nullptr; current = current->getLinkToNext()) {
+		if (current->getData() <= current->getLinkToNext()->getData()) {
+			cur_len++;
+			if (cur_len > max_len) {
+				max_len = cur_len;
+				best_start = cur_start;
+			}
+		}
+		else {
+			cur_start = current->getLinkToNext();
+			cur_len = 1;
+		}
+	}
+
+	cur_start = head_;
+	cur_len = 1;
+	for (ListNode* current = head_; current->getLinkToNext() != nullptr; current = current->getLinkToNext()) {
+		if (current->getData() >= current->getLinkToNext()->getData()) {
+			cur_len++;
+			if (cur_len > max_len) {
+				max_len = cur_len;
+				best_start = cur_start;
+			}
+		}
+		else {
+			cur_start = current->getLinkToNext();
+			cur_len = 1;
+		}
+	}
+
+	ListNode* current = best_start;
+	for (uint32_t i = 0; i < max_len && current != nullptr; i++, current = current->getLinkToNext()) {
+		res.addToTail(current->getData());
+	}
+
+	return res;
+}
+
+
+
+template<typename ItemType>
 void LinkedList<ItemType>::addToHead(const ItemType& data)
 {
 	ListNode* newNode = new ListNode(data);
