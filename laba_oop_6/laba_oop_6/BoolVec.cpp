@@ -149,29 +149,12 @@ void BoolVec::invert() {
 		vectorData_[i] = ~vectorData_[i];
 	}
 }
-
-void Set_ch::output() const {
-	bool first = true;
-	for (uint32_t i = 0; i < NUM_CHARS; i++) {
-		if ((*this)[i]) {
-			if (!first) std::cout << ", ";
-			std::cout << "'" << static_cast<char>(i) << "'";
-			first = false;
-		}
-	}
-	std::cout << std::endl;
+void BoolVec::output() const {
+	std::cout << *this;
 }
 
-void Set_ch::input()
-{
-	std::string str;
-	std::getline(std::cin >> std::ws, str);
-
-	*this = Set_ch();
-	for (size_t i = 0; i < str.size(); i++) {
-		uint8_t ind = static_cast<uint8_t>(str[i]);
-		this->setValue(ind, true);
-	}
+void BoolVec::input() {
+	std::cin >> *this;
 }
 void BoolVec::invert_id(const uint32_t index1) {
 	if (index1 < numBits_) {
