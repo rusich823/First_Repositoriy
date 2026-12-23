@@ -7,12 +7,12 @@ int main() {
 	LinkedList <int> list( arrr,10 );
 	std::cout << "vvedi chisl list" << std::endl;
 	list.output();
-	std::cout <<"  " << (list.find_max())->getData() << std::endl;
+	/*std::cout <<"  " << (list.find_max())->getData() << std::endl;
 	list.revers();
-	std::cout << list.longest_monotonic();
-	/*std::cout << list.getSublist(2,5)<< std::endl;
-	std::cout << list.getSublist_zn(1, 5);
-	list.remove_between();*/
-	/*list.output();*/
+	std::cout << list.longest_monotonic();*/
+	/*std::cout << list.getSublist(2,5)<< std::endl;*/
+	std::cout << list.getSublist_zn(1, 5) << std::endl;
+	list.remove_between();
+	list.output();
 return 0;
 }

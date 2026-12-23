@@ -47,14 +47,21 @@ LinkedList<ItemType> LinkedList<ItemType>::getSublist(uint32_t pos1, uint32_t po
 template<typename ItemType>
 LinkedList<ItemType> LinkedList<ItemType>::getSublist_zn(const ItemType pos1, const ItemType pos2) const {
 	LinkedList<ItemType> res;
-	ListNode* first = find(pos1);
-	if (first == nullptr) return res;
-	ListNode* current = first->getLinkToNext();
-	for (; current != nullptr && current->getData() != pos2; current = current->getLinkToNext())
-	{
-		res.addToTail(current->getData());
+	if (is_Empty()) return res;
+
+	ItemType min_val = pos1;
+	ItemType max_val = pos2;
+	if (pos1 > pos2) {
+		min_val = pos2;
+		max_val = pos1;
 	}
-	if (current == nullptr) res.clear();
+
+	for (ListNode* current = head_; current != nullptr; current = current->getLinkToNext()) {
+		if (current->getData() > min_val && current->getData() < max_val) {
+			res.addToTail(current->getData());
+		}
+	}
+
 	return res;
 }
 template<typename ItemType>
@@ -70,10 +77,14 @@ void LinkedList<ItemType>::remove_between() {
 		}
 	}
 	if (flsg) {
-		del_k(++min_it, max_it);
+		for (iterator current = ++min_it; current != max_it; current++) {
+			*current = ItemType();
+		}
 	}
 	else {
-		del_k(++max_it, min_it);
+		for (iterator current = ++max_it; current != min_it; current++) {
+			*current = ItemType();
+		}
 	}
 }
 
