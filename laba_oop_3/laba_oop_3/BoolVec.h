@@ -14,8 +14,9 @@ public:
 
 
 	virtual ~BoolVec();
-    virtual void output() const;
+	virtual void output() const;
 	virtual void input();
+
 
 
 	uint32_t size() const;
