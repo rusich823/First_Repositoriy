@@ -11,8 +11,12 @@ public:
 	BoolVec(const uint32_t numBits, const bool initialValue = false);
 	BoolVec(const BoolVec& other);
 	BoolVec(const char* bitstring);
-	~BoolVec();
+	
 
+
+	virtual ~BoolVec();
+	virtual void output() const;
+	virtual void input();
 	uint32_t size() const;
 	uint32_t weight() const;
 	uint32_t find_1() const;
